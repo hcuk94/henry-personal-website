@@ -47,8 +47,8 @@ pipeline {
                     string(credentialsId: 'servername-www1', variable: 'DEPLOY_HOST')
                 ]) {
                     sh '''
-                        rsync --archive --compress --delete \\
-                            --rsh="ssh -i $SSH_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \\
+                        rsync --archive --compress --delete \
+                            --rsh="ssh -i $SSH_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
                             _site/ "$SSH_USER@$DEPLOY_HOST:/var/www/staging.henrycole.uk/html/"
                     '''
                 }
@@ -70,11 +70,11 @@ pipeline {
                     string(credentialsId: 'servername-www2', variable: 'DEPLOY_HOST_WWW2')
                 ]) {
                     sh '''
-                        rsync --archive --compress --delete \\
-                            --rsh="ssh -i $SSH_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \\
+                        rsync --archive --compress --delete \
+                            --rsh="ssh -i $SSH_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
                             _site/ "$SSH_USER@$DEPLOY_HOST_WWW1:/var/www/henrycole.uk/html/"
-                        rsync --archive --compress --delete \\
-                            --rsh="ssh -i $SSH_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \\
+                        rsync --archive --compress --delete \
+                            --rsh="ssh -i $SSH_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
                             _site/ "$SSH_USER@$DEPLOY_HOST_WWW2:/var/www/henrycole.uk/html/"
                     '''
                 }
