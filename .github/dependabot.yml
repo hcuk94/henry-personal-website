@@ -3,8 +3,8 @@
 
 version: 2
 updates:
-  # Keep GitHub Actions up to date
-  - package-ecosystem: "github-actions"
+  # Keep the Ruby build dependencies up to date
+  - package-ecosystem: "bundler"
     directory: "/"
     schedule:
       interval: "weekly"
@@ -12,7 +12,6 @@ updates:
     target-branch: "staging"
     labels:
       - "dependencies"
-      - "github-actions"
     commit-message:
-      prefix: "ci"
+      prefix: "build"
     open-pull-requests-limit: 10
