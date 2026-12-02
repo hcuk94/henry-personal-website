@@ -28,8 +28,36 @@ pipeline {
                         sh 'bundle exec jekyll build'
                     }
                 }
-                sh 'npm install --global pagefind'
-                sh 'pagefind --site _site'
+                sh '''
+                    set -eu
+
+                    pagefind_version='1.6.0'
+                    case "$(uname -m)" in
+                        x86_64) pagefind_target='x86_64-unknown-linux-musl' ;;
+                        aarch64|arm64) pagefind_target='aarch64-unknown-linux-musl' ;;
+                        *) echo "Unsupported Pagefind build architecture: $(uname -m)" >&2; exit 1 ;;
+                    esac
+
+                    pagefind_archive="pagefind-v$pagefind_version-$pagefind_target.tar.gz"
+                    pagefind_url="https://github.com/Pagefind/pagefind/releases/download/v$pagefind_version/$pagefind_archive"
+                    pagefind_tmp="$(mktemp -d)"
+                    trap 'rm -rf "$pagefind_tmp"' EXIT
+
+                    if command -v curl >/dev/null 2>&1; then
+                        curl --fail --location --silent --show-error "$pagefind_url" --output "$pagefind_tmp/$pagefind_archive"
+                        curl --fail --location --silent --show-error "$pagefind_url.sha256" --output "$pagefind_tmp/$pagefind_archive.sha256"
+                    elif command -v wget >/dev/null 2>&1; then
+                        wget --quiet "$pagefind_url" --output-document="$pagefind_tmp/$pagefind_archive"
+                        wget --quiet "$pagefind_url.sha256" --output-document="$pagefind_tmp/$pagefind_archive.sha256"
+                    else
+                        echo 'Pagefind setup requires curl or wget on the Jenkins agent' >&2
+                        exit 1
+                    fi
+
+                    (cd "$pagefind_tmp" && sha256sum --check "$pagefind_archive.sha256")
+                    tar --extract --gzip --file "$pagefind_tmp/$pagefind_archive" --directory "$pagefind_tmp"
+                    "$pagefind_tmp/pagefind" --site _site
+                '''
             }
         }
 
