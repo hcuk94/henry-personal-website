@@ -50,7 +50,7 @@ comments:
         format: "timestamp-seconds"
   moderation: false
   name: "henrycole.uk"
-  allowedOrigins: ["localhost", "henrycole.uk"]
+  allowedOrigins: ["localhost", "henrycole.uk", "www.henrycole.uk"]
   path: "_data/comments/{options.slug}"
   transforms:
     email: md5
