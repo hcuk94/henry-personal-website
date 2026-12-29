@@ -1,0 +1,16 @@
+_id: 348603a0-037d-11f2-aa5b-4d853c8d520a
+name: Junwei
+email: 673af97080564e436d8ae4abca923bf9
+url: ''
+message: >-
+  Clean walkthrough for wiring Entra / Azure AD SAML into Dockerized
+  Guacamole—especially noting the exact extension load order and reverse-proxy
+  headers so SAML callbacks don't loop behind Nginx/Traefik. One handy addition
+  for teams exporting Guacamole `.guac` session recordings to MP4 via `guacenc`
+  for audit or customer walkthroughs: encoding at native 1440p or H.264 CRF 23
+  (`-movflags +faststart`) prevents terminal and SSH/RDP sub-14px UI fonts from
+  smearing during web playback. (Disclosure: I work on VideoEnhancer — we
+  published measured terminal/UI font legibility benchmarks in our
+  [screen-recording clarity
+  guide](https://videoenhancer.app/blog/fix-blurry-zoom-screen-recording-video)).
+date: 1798544669
