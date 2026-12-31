@@ -1,0 +1,15 @@
+_id: e112ce20-04e3-11f2-aa5b-4d853c8d520a
+name: Junwei
+email: 673af97080564e436d8ae4abca923bf9
+url: >-
+  https://videoenhancer.app/blog/rescue-faded-family-photos-early-digital-memories-for-prints
+message: >-
+  Self-hosting Staticman in Docker for direct Markdown commits is such a clean
+  way to keep static Jekyll posts free of third-party tracking scripts and
+  iframe bloat. Whenever we archive older 640x480 digital photos or scanned
+  family prints into static Markdown galleries (or prep 240-300 PPI print
+  copies), keeping the untouched original scan alongside a non-generative [4x
+  spatial image upscale](https://videoenhancer.app/image-upscaler) with
+  face-redrawing disabled avoids waxy AI portraits while clearing up early JPEG
+  blockiness (Disclosure: I work on VideoEnhancer).
+date: 1798698718
